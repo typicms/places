@@ -53,7 +53,7 @@ Route::middleware('admin')
 /*
  * API routes
  */
-Route::middleware(['api', 'auth:api'])->prefix('api')->group(function (Router $router): void {
+Route::middleware(['web', 'api', 'auth'])->prefix('api')->group(function (Router $router): void {
     $router->get('places', [ApiController::class, 'index'])->middleware('can:read places');
     $router->patch('places/{place}', [ApiController::class, 'updatePartial'])->middleware('can:update places');
     $router->delete('places/{place}', [ApiController::class, 'destroy'])->middleware('can:delete places');
