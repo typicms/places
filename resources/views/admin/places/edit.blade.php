@@ -2,6 +2,6 @@
     {!! BootForm::open()->put()->action(route('admin::update-place', $model->id))->addClass('form') !!}
 
     {!! BootForm::bind($model) !!}
-    @include('admin::places._form')
+    @include('admin.places._form')
     {!! BootForm::close() !!}
 </x-core::layouts.admin>
