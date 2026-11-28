@@ -102,7 +102,9 @@ class Place extends Model
     {
         $locale ??= app()->getLocale();
 
-        return ModuleUrl::item('places', $this->translate('slug', $locale), $locale);
+        $slug = $this->translate('slug', $locale);
+
+        return ModuleUrl::item('places', is_string($slug) ? $slug : null, $locale);
     }
 
     public function previewUrl(?string $locale = null): ?string
