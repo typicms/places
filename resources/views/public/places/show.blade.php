@@ -92,7 +92,7 @@
             @endif
 
             @if ($model->summary)
-                <p class="place-summary">{!! nl2br($model->summary) !!}</p>
+                <p class="place-summary">{{ $model->summary }}</p>
             @endif
 
             @if ($model->body)
