@@ -86,12 +86,8 @@
                     </p>
                 @endif
             </div>
-            @if ($model->info)
-                <p class="place-info">{!! nl2br($model->info) !!}</p>
-            @endif
-
             @if ($model->summary)
-                <p class="place-summary">{!! nl2br($model->summary) !!}</p>
+                <p class="place-summary">{!! nl2br(e($model->summary)) !!}</p>
             @endif
 
             @if ($model->body)
