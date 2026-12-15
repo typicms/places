@@ -1,4 +1,5 @@
-declare var google: any;
+// eslint-disable-next-line @typescript-eslint/no-explicit-any -- the Maps API loads at runtime, without types.
+declare const google: any;
 
 export default () => {
     return class Popup extends google.maps.OverlayView {
@@ -34,7 +35,7 @@ export default () => {
             // Optionally stop clicks, etc., from bubbling up to the map.
             Popup.preventMapHitsAndGesturesFrom(this.containerDiv);
             // This handler allows right click events on anchor tags within the popup
-            const allowAnchorRightClicksHandler = function (event: any): void {
+            const allowAnchorRightClicksHandler = function (event: Event): void {
                 event.cancelBubble = true;
                 if (event.stopPropagation) {
                     event.stopPropagation();

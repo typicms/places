@@ -3,6 +3,16 @@ import { MarkerClusterer, SuperClusterAlgorithm } from '@googlemaps/markercluste
 import getMarkerPopup from './map-popup';
 import styles from './map-styles';
 
+interface Place {
+    id: number;
+    title: Record<string, string>;
+    address: string | null;
+    url: string;
+    latitude: string;
+    longitude: string;
+    image: { path: string } | null;
+}
+
 export default async (): Promise<void> => {
     const mapElement: HTMLDivElement = document.getElementById('map') as HTMLDivElement,
         apiUrl: string = mapElement.dataset.url as string,
@@ -19,8 +29,8 @@ export default async (): Promise<void> => {
             streetViewControl: false,
             styles,
         });
-    let bounds: google.maps.LatLngBounds = new google.maps.LatLngBounds(),
-        places: object[] = [],
+    let places: Place[] = [];
+    const bounds: google.maps.LatLngBounds = new google.maps.LatLngBounds(),
         markers: google.maps.Marker[] = [],
         markerClusterer: MarkerClusterer = new MarkerClusterer({
             map,
@@ -57,8 +67,8 @@ export default async (): Promise<void> => {
         console.error(error);
     }
 
-    const buildContent = ({ place }: { place: any }): string => {
-        let coords: string[] = [];
+    const buildContent = ({ place }: { place: Place }): string => {
+        const coords: string[] = [];
         let htmlString: string = '<div class="popup-bubble-content">';
         htmlString += place.image ? '<img class="popup-bubble-content-image" src="/storage/' + place.image.path + '" height="40" alt="">' : '';
         htmlString += '<h3 class="popup-bubble-content-title">';
@@ -80,7 +90,7 @@ export default async (): Promise<void> => {
         return htmlString;
     };
 
-    places.forEach((place: any) => {
+    places.forEach((place: Place) => {
         const position: google.maps.LatLng = new google.maps.LatLng(place.latitude, place.longitude),
             marker: google.maps.Marker = new google.maps.Marker({
                 position,
